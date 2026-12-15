@@ -49,9 +49,9 @@ use core::f32::consts::PI;
 use std::sync::Arc;
 
 use repose_core::{
-    BlendMode, Brush, ClipOp, Color, DrawStyle, FontStyle, FontWeight, ImageFit, ImagePaintStyle,
-    PaintDesc, Px, Rect, Scene, SceneNode, StrokeCap, StrokeJoin, TextAlign, TextDecoration,
-    TextPaintStyle, Transform, VectorMeshData, VectorVertex,
+    BlendMode, Brush, ClipOp, Color, ColorFilter, CompositingStrategy, DrawStyle, FontStyle,
+    FontWeight, ImageFit, ImagePaintStyle, PaintDesc, Px, Rect, Scene, SceneNode, StrokeCap,
+    StrokeJoin, TextAlign, TextDecoration, TextPaintStyle, Transform, VectorMeshData, VectorVertex,
 };
 
 use super::{BackendFeature, BackendType, RenderBackend};
@@ -459,6 +459,9 @@ fn emit_outline_pass(
                 blur_radius_x: Px(radius),
                 blur_radius_y: Px(radius),
                 rectangle_edge: true,
+                blend_mode: BlendMode::Alpha,
+                color_filter: ColorFilter::None,
+                compositing_strategy: CompositingStrategy::Auto,
             });
             nodes.push(SceneNode::PushTransform {
                 transform: Transform::translate(-layer_rect.x, -layer_rect.y),
@@ -731,6 +734,9 @@ fn emit_text(out: &mut BuiltScene, layers_ctx: &mut LayerCtx, data: &TextData) {
             rotate,
             shear_x,
             shear_y,
+            rotation_x: 0.0,
+            rotation_y: 0.0,
+            camera_distance: 0.0,
             origin_x,
             origin_y,
             perspective: [0.0, 0.0, 1.0],
@@ -759,6 +765,9 @@ fn emit_text(out: &mut BuiltScene, layers_ctx: &mut LayerCtx, data: &TextData) {
             blur_radius_x: Px(radius),
             blur_radius_y: Px(radius),
             rectangle_edge: true,
+            blend_mode: BlendMode::Alpha,
+            color_filter: ColorFilter::None,
+            compositing_strategy: CompositingStrategy::Auto,
         });
         nodes.push(SceneNode::PushTransform {
             transform: Transform::translate(-layer_rect.x, -layer_rect.y),
