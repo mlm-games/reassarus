@@ -2536,7 +2536,7 @@ dependencies = [
 
 [[package]]
 name = "reassarus-core"
-version = "0.1.7"
+version = "0.2.0"
 dependencies = [
  "ahash",
  "bitflags 2.13.2",
@@ -2552,7 +2552,7 @@ dependencies = [
 
 [[package]]
 name = "reassarus-editor"
-version = "0.1.7"
+version = "0.2.0"
 dependencies = [
  "bumpalo",
  "criterion",
@@ -2575,7 +2575,7 @@ dependencies = [
 
 [[package]]
 name = "reassarus-renderer"
-version = "0.1.7"
+version = "0.2.0"
 dependencies = [
  "ahash",
  "bumpalo",
